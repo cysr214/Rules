@@ -223,6 +223,13 @@ jobs:
                     add_ip_rule(value.split(",", 1)[1].split(",", 1)[0])
                   elif value.startswith('+.'):
                     add_rule(f'domain:{value[2:]}')
+                  elif re.match(r'^\d+\.\d+\.\d+\.\d+$', value):
+                    # 裸 IP 按 ip 规则处理，避免生成非法的 full:1.2.3.4
+                    add_ip_rule(value)
+                  elif value:
+                    # 上游的精确域名条目（如 tailscale.com、ts.net）不带 '+.'，
+                    # 此前被静默丢弃，这里补成 Xray 的 full: 精确匹配
+                    add_rule(f'full:{value}')
 
             with open('rules/proxy.yaml', encoding='utf-8') as source:
               for line in source:

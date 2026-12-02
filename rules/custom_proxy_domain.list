@@ -19,3 +19,6 @@ domain:platformio.org
 domain:services.googleapis.cn
 domain:stun.playstation.net
 domain:xn--ngstr-lra8j.com
+full:tailscale.com
+full:ts.net
+full:www.tailscale.com
